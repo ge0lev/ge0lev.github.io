@@ -945,33 +945,8 @@ The remaining three rules in the set cover:
 
 The full set of seven Sigma rules, the YARA rules, the IOCs as a CSV file and the test fixtures are in my rules repository: https://github.com/ge0lev/rules (under `threats/chainscript`).
 
-### KQL / CQL
-Converted with `sigma convert` (KQL uses Sysmon field names, so adapt them to your table; the CQL below is a hand-written version of the same logic with explicit grouping, as the generated query did not group its conditions). Neither has been run against real data.
-
-KQL, rule 1:
-```
-(Image endswith "\\msiexec.exe" or OriginalFileName =~ "msiexec.exe")
-and CommandLine matches regex "\\s[-/][^\\s\"]*[^\\x00-\\x7F]"
-```
-
-CQL, rule 1:
-```
-#event_simpleName=ProcessRollup2 ImageFileName=/\\msiexec\.exe$/i
-| CommandLine=/\s[-\/][^\s"]*[^\x00-\x7F]/
-```
-
-KQL, rule 3:
-```
-(ParentImage endswith "\\node.exe" and Image endswith "\\reg.exe")
-and CommandLine contains " add "
-and (CommandLine contains "\\CurrentVersion\\Run" or CommandLine contains "\\StartupApproved\\Run")
-```
-
-CQL, rule 3:
-```
-#event_simpleName=ProcessRollup2 ParentBaseFileName=/^node\.exe$/i ImageFileName=/\\reg\.exe$/i CommandLine=/ add /i
-| CommandLine=/\\(CurrentVersion|StartupApproved)\\Run/i
-```
+### Other platforms
+The rules can be converted to other platforms with `sigma convert` (for example `-t kusto` for KQL, or `-t log_scale -p crowdstrike_falcon` for CrowdStrike). I checked that all seven rules convert, but I have not run the converted queries against real data, so I am not including them here.
 
 Unexpected Polygon/EVM RPC traffic from `node.exe`, followed by an outbound WebSocket connection, is also a useful hunting lead in builds with contract discovery enabled, but it is better as a hunt than as a rule, as the RPC providers are legitimate services.
 
