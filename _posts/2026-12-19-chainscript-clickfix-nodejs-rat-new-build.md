@@ -743,6 +743,7 @@ The `wra-` prefix, the `//B` `wscript` launcher, the Run key persistence and the
 ## Indicators of Compromise
 
 ### This sample (Saffron24 build)
+
 | Type             | Indicator                                                                                    | Context                                                                                                    |
 | ---------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | sha256           | 51ed1609fe0127e34c163176f13aff3daece3690a3837db01a02623dc2b80876                             | Saffron24-47ed01bb.msi                                                                                     |
